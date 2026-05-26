@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6月上高地3人旅行 · 细化方案</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --text: #2c2c2c;
+    --text-light: #666;
+    --text-lighter: #999;
+    --accent: #c0392b;
+    --accent-light: #e74c3c;
+    --green: #27ae60;
+    --green-light: #e8f8f0;
+    --blue: #2980b9;
+    --blue-light: #eaf2f8;
+    --orange: #e67e22;
+    --orange-light: #fef5e7;
+    --purple: #8e44ad;
+    --purple-light: #f5eef8;
+    --border: #e8e4df;
+    --shadow: 0 2px 12px rgba(0,0,0,0.06);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.1);
+    --radius: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, #1a3a2a 0%, #2d5a3f 50%, #1a3a2a 100%);
+    color: white;
+    padding: 60px 20px 50px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 2.2em;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+  .hero .subtitle {
+    font-size: 1.05em;
+    opacity: 0.85;
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+  .hero-tags {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero-tag {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(4px);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  /* Overview bar */
+  .overview {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-top: -28px;
+    position: relative;
+    z-index: 2;
+    box-shadow: var(--shadow-lg);
+  }
+  .overview-item {
+    background: var(--card);
+    padding: 18px 12px;
+    text-align: center;
+  }
+  .overview-item .ov-icon { font-size: 1.5em; margin-bottom: 4px; }
+  .overview-item .ov-label { font-size: 0.75em; color: var(--text-lighter); margin-bottom: 2px; }
+  .overview-item .ov-value { font-size: 0.88em; font-weight: 600; color: var(--text); }
+
+  /* Nav tabs */
+  .day-nav {
+    display: flex;
+    gap: 8px;
+    margin: 36px 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    padding: 16px 0 8px;
+    flex-wrap: wrap;
+  }
+  .day-nav a {
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 24px;
+    font-size: 0.88em;
+    font-weight: 500;
+    transition: all 0.2s;
+    color: var(--text-light);
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+  .day-nav a:hover { border-color: var(--accent); color: var(--accent); }
+  .day-nav a.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  /* Section */
+  .day-section { margin-bottom: 48px; scroll-margin-top: 70px; }
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .day-badge {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.1em;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+  .day-badge.d1 { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+  .day-badge.d2 { background: linear-gradient(135deg, #27ae60, #1e8449); }
+  .day-badge.d3 { background: linear-gradient(135deg, #2980b9, #1a5276); }
+  .day-badge.d4 { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+  .day-title-group h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.35em;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .day-title-group .day-sub {
+    font-size: 0.85em;
+    color: var(--text-lighter);
+    font-weight: 400;
+  }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+  }
+  .card-title {
+    font-size: 0.95em;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon { font-size: 1.15em; }
+
+  /* Confirmed info */
+  .confirmed-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .confirmed-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #f8f6f3;
+    border-radius: 8px;
+    font-size: 0.88em;
+  }
+  .confirmed-item .ci-label {
+    color: var(--text-lighter);
+    min-width: 36px;
+    flex-shrink: 0;
+  }
+  .confirmed-item .ci-value { font-weight: 500; }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent) 0%, var(--border) 100%);
+    border-radius: 2px;
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 4px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 9px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 2px solid var(--accent);
+  }
+  .tl-item.milestone::before {
+    background: var(--accent);
+    width: 12px;
+    height: 12px;
+    left: -25px;
+    top: 8px;
+  }
+  .tl-item.transport::before {
+    border-color: var(--blue);
+    background: var(--blue);
+    width: 8px;
+    height: 8px;
+    left: -23px;
+    top: 9px;
+  }
+  .tl-time {
+    font-size: 0.82em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .tl-item.transport .tl-time { color: var(--blue); }
+  .tl-desc {
+    font-size: 0.9em;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .tl-note {
+    font-size: 0.82em;
+    color: var(--text-lighter);
+    margin-top: 2px;
+  }
+  .tl-divider {
+    text-align: center;
+    margin: 12px 0 12px -28px;
+    font-size: 0.78em;
+    color: var(--text-lighter);
+    font-weight: 500;
+    letter-spacing: 3px;
+    position: relative;
+  }
+  .tl-divider::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: var(--border);
+  }
+  .tl-divider span {
+    position: relative;
+    background: var(--card);
+    padding: 0 12px;
+  }
+
+  /* Plan switcher */
+  .plan-switcher {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .plan-btn {
+    flex: 1;
+    padding: 10px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    cursor: pointer;
+    text-align: center;
+    font-size: 0.85em;
+    font-weight: 500;
+    transition: all 0.2s;
+    font-family: inherit;
+    color: var(--text);
+  }
+  .plan-btn:hover { border-color: var(--green); }
+  .plan-btn.active {
+    border-color: var(--green);
+    background: var(--green-light);
+    color: #1e8449;
+  }
+  .plan-btn .pb-label { display: block; font-weight: 600; }
+  .plan-btn .pb-desc { display: block; font-size: 0.85em; color: var(--text-lighter); margin-top: 2px; }
+  .plan-btn.active .pb-desc { color: #27ae60; }
+  .plan-panel { display: none; }
+  .plan-panel.active { display: block; }
+
+  /* Restaurant tables */
+  .rest-section { margin-top: 20px; }
+  .rest-label {
+    font-size: 0.82em;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .rest-card {
+    display: flex;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: background 0.2s;
+    align-items: flex-start;
+  }
+  .rest-card:hover { background: #faf8f5; }
+  .rest-rank {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85em;
+    flex-shrink: 0;
+    color: white;
+  }
+  .rest-rank.r1 { background: var(--accent); }
+  .rest-rank.r2 { background: var(--orange); }
+  .rest-rank.r3 { background: #95a5a6; }
+  .rest-rank.r-other { background: #bdc3c7; }
+  .rest-info { flex: 1; min-width: 0; }
+  .rest-name {
+    font-weight: 600;
+    font-size: 0.95em;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .rest-meta {
+    font-size: 0.8em;
+    color: var(--text-lighter);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .rest-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.82em;
+    font-weight: 500;
+  }
+  .tag-book { background: #fef5e7; color: #d68910; }
+  .tag-queue { background: #fdedec; color: #c0392b; }
+  .tag-score { background: #eaf2f8; color: #2471a3; }
+  .tag-price { background: #e8f8f0; color: #1e8449; }
+  .rest-desc {
+    font-size: 0.85em;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+
+  /* Tip box */
+  .tip-box {
+    display: flex;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.85em;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .tip-box.tip-warn { background: #fef9e7; border-left: 3px solid #f1c40f; }
+  .tip-box.tip-info { background: #eaf2f8; border-left: 3px solid #3498db; }
+  .tip-box.tip-green { background: #e8f8f0; border-left: 3px solid #27ae60; }
+  .tip-box .tip-icon { font-size: 1.1em; flex-shrink: 0; }
+
+  /* Shopping */
+  .shop-section-title {
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--text);
+    margin: 20px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+  .shop-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .shop-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--card);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .shop-emoji { font-size: 1.6em; flex-shrink: 0; }
+  .shop-info { flex: 1; }
+  .shop-name { font-weight: 600; font-size: 0.9em; }
+  .shop-detail { font-size: 0.8em; color: var(--text-lighter); margin-top: 2px; }
+  .shop-price { font-size: 0.8em; color: var(--green); font-weight: 600; flex-shrink: 0; }
+
+  /* Outdoor shops */
+  .outdoor-card {
+    display: flex;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .outdoor-logo {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4em;
+    flex-shrink: 0;
+  }
+  .outdoor-info { flex: 1; }
+  .outdoor-name { font-weight: 600; font-size: 0.9em; }
+  .outdoor-detail { font-size: 0.8em; color: var(--text-lighter); margin-top: 2px; }
+
+  /* Tips list */
+  .tips-list {
+    list-style: none;
+    counter-reset: tip;
+  }
+  .tips-list li {
+    counter-increment: tip;
+    padding: 12px 0 12px 44px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9em;
+  }
+  .tips-list li:last-child { border-bottom: none; }
+  .tips-list li::before {
+    content: counter(tip);
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82em;
+    font-weight: 700;
+    color: var(--text-light);
+  }
+  .tips-list strong { color: var(--text); }
+
+  /* Route diagram */
+  .route-box {
+    background: #f8f6f3;
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-family: 'Noto Sans SC', monospace;
+    font-size: 0.82em;
+    line-height: 1.9;
+    color: var(--text-light);
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .route-box .r-loc { color: var(--text); font-weight: 600; }
+  .route-box .r-trans { color: var(--blue); font-weight: 500; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 24px 0 0;
+    font-size: 0.78em;
+    color: var(--text-lighter);
+    border-top: 1px solid var(--border);
+  }
+
+  /* Compare box */
+  .compare-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .compare-item {
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.82em;
+  }
+  .compare-item.ci-a { background: #eaf2f8; }
+  .compare-item.ci-b { background: #e8f8f0; }
+  .compare-item strong { display: block; font-size: 0.9em; margin-bottom: 2px; }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 1.6em; }
+    .overview { grid-template-columns: repeat(2, 1fr); }
+    .confirmed-grid { grid-template-columns: 1fr; }
+    .compare-box { grid-template-columns: 1fr; }
+    .day-nav { gap: 6px; }
+    .day-nav a { padding: 6px 14px; font-size: 0.82em; }
+  }
+
+  @media print {
+    .hero { background: #1a3a2a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .day-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .day-nav { display: none; }
+    .card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+    .plan-btn { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-content">
+    <h1>6月上高地3人旅行</h1>
+    <p class="subtitle">名古屋 · 高山 · 上高地 徒步之旅</p>
+    <div class="hero-tags">
+      <span class="hero-tag">2026.06.25 - 06.28</span>
+      <span class="hero-tag">3人同行</span>
+      <span class="hero-tag">上海 ↔ 名古屋</span>
+      <span class="hero-tag">上高地徒步</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- Overview -->
+<div class="overview">
+  <div class="overview-item">
+    <div class="ov-icon">✈️</div>
+    <div class="ov-label">去程</div>
+    <div class="ov-value">6/25 09:10 浦东→名古屋</div>
+  </div>
+  <div class="overview-item">
+    <div class="ov-icon">🏠</div>
+    <div class="ov-label">酒店</div>
+    <div class="ov-value">名古屋2晚 + 高山1晚</div>
+  </div>
+  <div class="overview-item">
+    <div class="ov-icon">🏔️</div>
+    <div class="ov-label">核心</div>
+    <div class="ov-value">6/27 上高地徒步</div>
+  </div>
+  <div class="overview-item">
+    <div class="ov-icon">✈️</div>
+    <div class="ov-label">回程</div>
+    <div class="ov-value">6/28 17:00 名古屋→上海</div>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="day-nav" id="dayNav">
+  <a href="#day1" class="active" onclick="navTo('day1',this)">Day 1 名古屋</a>
+  <a href="#day2" onclick="navTo('day2',this)">Day 2 高山</a>
+  <a href="#day3" onclick="navTo('day3',this)">Day 3 上高地</a>
+  <a href="#day4" onclick="navTo('day4',this)">Day 4 返程</a>
+  <a href="#shop" onclick="navTo('shop',this)">🛍️ 购物</a>
+  <a href="#tips" onclick="navTo('tips',this)">💡 Tips</a>
+</nav>
+
+<!-- ===================== DAY 1 ===================== -->
+<section class="day-section" id="day1">
+  <div class="day-header">
+    <div class="day-badge d1">1</div>
+    <div class="day-title-group">
+      <h2>名古屋城市日</h2>
+      <div class="day-sub">6/25（四）抵达 · 棒球赛 · 炉端烧</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📌</span> 已确认</div>
+    <div class="confirmed-grid">
+      <div class="confirmed-item"><span class="ci-label">航班</span><span class="ci-value">09:10-12:35 浦东T1→名古屋中部</span></div>
+      <div class="confirmed-item"><span class="ci-label">酒店</span><span class="ci-value">相鉄FRESA INN 名古屋站新干线口</span></div>
+      <div class="confirmed-item"><span class="ci-label">18:00</span><span class="ci-value">棒球赛 バンテリンドーム ナゴヤ</span></div>
+      <div class="confirmed-item"><span class="ci-label">21:00</span><span class="ci-value">炉端烧（已预约）</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⏰</span> 建议时间线</div>
+    <div class="timeline">
+      <div class="tl-item transport"><div class="tl-time">12:35</div><div class="tl-desc">抵达名古屋中部机场</div></div>
+      <div class="tl-item transport"><div class="tl-time">13:00</div><div class="tl-desc">名鉄空港直通特急 μ-SKY → 名古屋駅（28min）</div></div>
+      <div class="tl-item"><div class="tl-time">13:30</div><div class="tl-desc">步行至酒店，寄存行李</div></div>
+      <div class="tl-divider"><span>午 饭</span></div>
+      <div class="tl-item milestone"><div class="tl-time">14:00</div><div class="tl-desc">午饭（名古屋駅周边）</div></div>
+      <div class="tl-item transport"><div class="tl-time">15:00</div><div class="tl-desc">市営地下鉄名城線 → 名古屋城駅（约15min）</div></div>
+      <div class="tl-item"><div class="tl-time">15:15-16:15</div><div class="tl-desc">德川園（入场免费，日式庭园）</div></div>
+      <div class="tl-item"><div class="tl-time">16:15-16:30</div><div class="tl-desc">名古屋城外観拍照</div></div>
+      <div class="tl-item transport"><div class="tl-time">16:30-17:00</div><div class="tl-desc">地下鉄返回 → バンテリンドーム ナゴヤ</div></div>
+      <div class="tl-divider"><span>棒 球 赛</span></div>
+      <div class="tl-item milestone"><div class="tl-time">18:00-20:30</div><div class="tl-desc">棒球赛（中日ドラゴンズ主场比赛）</div></div>
+      <div class="tl-item milestone"><div class="tl-time">21:00</div><div class="tl-desc">炉端烧晚餐（已预约）</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🍽️</span> Day 1 午饭推荐（名古屋駅周边）</div>
+    <div class="tip-box tip-info" style="margin-top:0;margin-bottom:14px;">
+      <span class="tip-icon">💡</span>
+      <span>到达后时间紧，推荐駅内餐厅，不需额外移动。全部不用预约、排队时间短。</span>
+    </div>
+
+    <div class="rest-card">
+      <div class="rest-rank r1">1</div>
+      <div class="rest-info">
+        <div class="rest-name">ほくと亭（驛麺通り）</div>
+        <div class="rest-meta"><span class="rest-tag tag-price">¥1,000</span><span style="color:var(--text-lighter)">豚骨拉面</span></div>
+        <div class="rest-desc">名古屋駅構内、出站即到、翻台快</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r2">2</div>
+      <div class="rest-info">
+        <div class="rest-name">おらが蕎麦（名鉄百貨B1F）</div>
+        <div class="rest-meta"><span class="rest-tag tag-price">¥1,200</span><span style="color:var(--text-lighter)">蕎麦面</span></div>
+        <div class="rest-desc">平价清爽、老少咸宜</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r3">3</div>
+      <div class="rest-info">
+        <div class="rest-name">若鯱家（錦店）</div>
+        <div class="rest-meta"><span class="rest-tag tag-price">¥1,000</span><span style="color:var(--text-lighter)">咖喱乌冬</span></div>
+        <div class="rest-desc">名古屋名物、排队少</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r-other">4</div>
+      <div class="rest-info">
+        <div class="rest-name">風來坊手羽先</div>
+        <div class="rest-meta"><span class="rest-tag tag-price">¥1,500</span><span style="color:var(--text-lighter)">炸鸡翅</span></div>
+        <div class="rest-desc">元祖手羽先、名古屋必吃</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DAY 2 ===================== -->
+<section class="day-section" id="day2">
+  <div class="day-header">
+    <div class="day-badge d2">2</div>
+    <div class="day-title-group">
+      <h2>名古屋 → 高山</h2>
+      <div class="day-sub">6/26（五）JRひだ号 · 飞驒牛 · 古街 · 温泉</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📌</span> 已确认</div>
+    <div class="confirmed-grid">
+      <div class="confirmed-item"><span class="ci-label">酒店</span><span class="ci-value">高山 Hotel and Spa Gift Takayama</span></div>
+      <div class="confirmed-item"><span class="ci-label">地址</span><span class="ci-value">天満町6-22</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⏰</span> 建议时间线</div>
+    <div class="plan-switcher">
+      <button class="plan-btn active" onclick="switchPlan('a',this)">
+        <span class="pb-label">方案A · 08:30出发</span>
+        <span class="pb-desc">保留宫川朝市体验</span>
+      </button>
+      <button class="plan-btn" onclick="switchPlan('b',this)">
+        <span class="pb-label">方案B · 10:xx出发 ⭐</span>
+        <span class="pb-desc">悠闲逛名古屋</span>
+      </button>
+    </div>
+
+    <!-- Plan A -->
+    <div class="plan-panel active" id="planA">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">08:00</div><div class="tl-desc">起床，酒店早餐或駅内买便当</div></div>
+        <div class="tl-divider"><span>JR特急「ひだ」号</span></div>
+        <div class="tl-item transport milestone"><div class="tl-time">08:30</div><div class="tl-desc">名古屋駅出发（8時台高山行）</div><div class="tl-note">指定席 ¥6,140 | 自由席 ¥5,610 | 绿车厢 ¥8,410 · 具体分钟出发前在JR东海官网/えきねっと确认</div></div>
+        <div class="tl-item transport"><div class="tl-time">约10:50</div><div class="tl-desc">抵达高山駅</div></div>
+        <div class="tl-item"><div class="tl-time">11:00</div><div class="tl-desc">步行至酒店寄存行李 / 或行李直送</div></div>
+        <div class="tl-divider"><span>宮 川 朝 市</span></div>
+        <div class="tl-item milestone"><div class="tl-time">11:00-11:50</div><div class="tl-desc">宮川朝市（早市 8:00-12:00，周一休）</div><div class="tl-note">赶在12:00收摊前逛完，可买新鲜水果/腌菜/飞驒牛串</div></div>
+        <div class="tl-divider"><span>午 饭</span></div>
+        <div class="tl-item milestone"><div class="tl-time">12:00-13:00</div><div class="tl-desc">飞驒牛午餐</div></div>
+        <div class="tl-divider"><span>下 午</span></div>
+        <div class="tl-item"><div class="tl-time">13:30-15:00</div><div class="tl-desc">三町通古街漫步（上三之町→上二之町→上一之町）</div><div class="tl-note">建议试吃飞驒牛寿司/点心 · 飞驒物产馆一站式买伴手礼</div></div>
+        <div class="tl-item"><div class="tl-time">15:00-16:30</div><div class="tl-desc">高山陣屋（门票¥440）</div><div class="tl-note">日本现存最古老地方政府建筑</div></div>
+        <div class="tl-item"><div class="tl-time">16:30-17:30</div><div class="tl-desc">回酒店休息 / 泡温泉</div></div>
+        <div class="tl-divider"><span>晚 饭</span></div>
+        <div class="tl-item milestone"><div class="tl-time">18:00-19:30</div><div class="tl-desc">飞驒牛烧肉晚餐</div></div>
+        <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-desc">酒店 SPA / 泡温泉</div></div>
+      </div>
+    </div>
+
+    <!-- Plan B -->
+    <div class="plan-panel" id="planB">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">08:00</div><div class="tl-desc">起床，酒店早餐或名駅周边吃早餐</div></div>
+        <div class="tl-divider"><span>名古屋自由活动</span></div>
+        <div class="tl-item"><div class="tl-time">08:30-09:30</div><div class="tl-desc">名古屋駅/荣周边逛逛</div><div class="tl-note">推荐名駅PARCO的Montbell买户外装备 · 或荣エリア逛街/咖啡</div></div>
+        <div class="tl-item"><div class="tl-time">09:45</div><div class="tl-desc">到名古屋駅，准备出发</div></div>
+        <div class="tl-divider"><span>JR特急「ひだ」号</span></div>
+        <div class="tl-item transport milestone"><div class="tl-time">10:xx</div><div class="tl-desc">名古屋駅出发（10時台高山行 ひだ48号）</div><div class="tl-note">指定席 ¥6,140 | 自由席 ¥5,610 | 绿车厢 ¥8,410 · 具体分钟出发前在JR东海官网/えきねっと确认</div></div>
+        <div class="tl-item transport"><div class="tl-time">约12:30</div><div class="tl-desc">抵达高山駅</div></div>
+        <div class="tl-item"><div class="tl-time">12:35</div><div class="tl-desc">步行至酒店寄存行李 / 或行李直送</div></div>
+        <div class="tl-divider"><span>午 饭</span></div>
+        <div class="tl-item milestone"><div class="tl-time">12:45-13:45</div><div class="tl-desc">飞驒牛午餐</div></div>
+        <div class="tl-divider"><span>下 午</span></div>
+        <div class="tl-item"><div class="tl-time">14:00-15:30</div><div class="tl-desc">三町通古街漫步（上三之町→上二之町→上一之町）</div><div class="tl-note">建议试吃飞驒牛寿司/点心 · 飞驒物产馆一站式买伴手礼</div></div>
+        <div class="tl-item"><div class="tl-time">15:30-16:30</div><div class="tl-desc">高山陣屋（门票¥440）</div><div class="tl-note">日本现存最古老地方政府建筑</div></div>
+        <div class="tl-item"><div class="tl-time">16:30-17:30</div><div class="tl-desc">回酒店休息 / 泡温泉</div></div>
+        <div class="tl-divider"><span>晚 饭</span></div>
+        <div class="tl-item milestone"><div class="tl-time">18:00-19:30</div><div class="tl-desc">飞驒牛烧肉晚餐</div></div>
+        <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-desc">酒店 SPA / 泡温泉</div></div>
+      </div>
+    </div>
+
+    <div class="compare-box">
+      <div class="compare-item ci-a">
+        <strong>方案A 优势</strong>
+        多一个宫川朝市体验（新鲜水果/腌菜/飞驒牛串），到高山时间充裕
+      </div>
+      <div class="compare-item ci-b">
+        <strong>方案B 优势 ⭐</strong>
+        不用早起，名古屋多1h自由活动（可补买户外装备），到高山直接吃午饭更从容
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 2 Lunch -->
+  <div class="card">
+    <div class="card-title"><span class="icon">🍽️</span> Day 2 午饭推荐（高山古街周边）</div>
+
+    <div class="rest-card">
+      <div class="rest-rank r1">1</div>
+      <div class="rest-info">
+        <div class="rest-name">こって牛</div>
+        <div class="rest-meta"><span class="rest-tag tag-score">tabelog 3.5+</span><span class="rest-tag tag-queue">排队</span><span class="rest-tag tag-price">¥2,000</span><span style="color:var(--text-lighter)">飞驒牛握寿司</span></div>
+        <div class="rest-desc">A5飞驒牛寿司、仙贝盘、古街内、热门排队不可预约</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r2">2</div>
+      <div class="rest-info">
+        <div class="rest-name">Center4</div>
+        <div class="rest-meta"><span class="rest-tag tag-score">tabelog 3.70</span><span class="rest-tag tag-queue">限量</span><span class="rest-tag tag-price">¥2,300</span><span style="color:var(--text-lighter)">飞驒牛汉堡</span></div>
+        <div class="rest-desc">每日限量！先到先得、古街内 · 建议11:30前排队</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r3">3</div>
+      <div class="rest-info">
+        <div class="rest-name">金乃こって牛</div>
+        <div class="rest-meta"><span class="rest-tag tag-score">tabelog 3.5+</span><span class="rest-tag tag-queue">排队</span><span class="rest-tag tag-price">¥2,500</span><span style="color:var(--text-lighter)">飞驒牛握寿司</span></div>
+        <div class="rest-desc">有海胆飞驒牛限定款、需排队不可预约</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r-other">4</div>
+      <div class="rest-info">
+        <div class="rest-name">飛騨高山餃子總本山</div>
+        <div class="rest-meta"><span class="rest-tag tag-price">¥1,200</span><span style="color:var(--text-lighter)">创意饺子</span></div>
+        <div class="rest-desc">含飞驒牛口味、排队少、不需预约</div>
+      </div>
+    </div>
+
+    <div class="tip-box tip-warn">
+      <span class="tip-icon">⚠️</span>
+      <span><strong>こって牛</strong>和<strong>金乃こって牛</strong>均为现场排队、不可预约，建议12:00前到店。<strong>Center4</strong>每日限量建议11:30前排队。</span>
+    </div>
+  </div>
+
+  <!-- Day 2 Dinner -->
+  <div class="card">
+    <div class="card-title"><span class="icon">🥩</span> Day 2 晚饭推荐（高山·飞驒牛烧肉主场）</div>
+
+    <div class="rest-card">
+      <div class="rest-rank r1">1</div>
+      <div class="rest-info">
+        <div class="rest-name">味藏天國</div>
+        <div class="rest-meta"><span class="rest-tag tag-book">电话可约</span><span class="rest-tag tag-price">¥3,500-5,000</span><span style="color:var(--text-lighter)">飞驒牛烧肉</span></div>
+        <div class="rest-desc">平板中文菜单、外国游客友好、网上口碑极佳</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r2">2</div>
+      <div class="rest-info">
+        <div class="rest-name">味の与平</div>
+        <div class="rest-meta"><span class="rest-tag tag-score">3.51</span><span class="rest-tag tag-book">建议预约</span><span class="rest-tag tag-price">¥3,000-4,000</span><span style="color:var(--text-lighter)">牛排/寿喜烧</span></div>
+        <div class="rest-desc">200年历史老铺、古街二之町、中日英菜单</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r3">3</div>
+      <div class="rest-info">
+        <div class="rest-name">熟成飛驒牛 GYU-SUKE</div>
+        <div class="rest-meta"><span class="rest-tag tag-score">3.07</span><span class="rest-tag tag-book">网络预约</span><span class="rest-tag tag-price">¥6,000-8,000</span><span style="color:var(--text-lighter)">熟成烧肉</span></div>
+        <div class="rest-desc">高山駅すぐ、熟成A5处女牛</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r-other">4</div>
+      <div class="rest-info">
+        <div class="rest-name">丸明 飛騨高山店</div>
+        <div class="rest-meta"><span class="rest-tag tag-score">3.55</span><span class="rest-tag tag-queue">不可预约</span><span class="rest-tag tag-price">¥4,000-6,000</span><span style="color:var(--text-lighter)">飞驒牛烧肉</span></div>
+        <div class="rest-desc">高山两大名店之一、A5大皿 · 排队可能1h+，建议16:30去排</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r-other">5</div>
+      <div class="rest-info">
+        <div class="rest-name">中橋 WAKACHIYA</div>
+        <div class="rest-meta"><span class="rest-tag tag-book">线上预约</span><span class="rest-tag tag-price">¥5,000-8,000</span><span style="color:var(--text-lighter)">寿喜烧</span></div>
+        <div class="rest-desc">A5飞驒牛、窗见中桥风景、氛围极佳</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r-other">备</div>
+      <div class="rest-info">
+        <div class="rest-name">和菜藏椿屋</div>
+        <div class="rest-meta"><span class="rest-tag tag-book">电话预约</span><span class="rest-tag tag-price">¥4,400起</span><span style="color:var(--text-lighter)">米其林会席</span></div>
+        <div class="rest-desc">米其林指南入选、精致会席料理</div>
+      </div>
+    </div>
+
+    <div class="tip-box tip-info">
+      <span class="tip-icon">💡</span>
+      <span><strong>味の与平</strong>和<strong>中橋WAKACHIYA</strong>建议提前1-2天电话预约。<strong>丸明</strong>只能排队，如想吃建议16:30就去排。<strong>味藏天國</strong>不用预约但旺季也要等位。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DAY 3 ===================== -->
+<section class="day-section" id="day3">
+  <div class="day-header">
+    <div class="day-badge d3">3</div>
+    <div class="day-title-group">
+      <h2>上高地徒步 + 高山→名古屋</h2>
+      <div class="day-sub">6/27（六）阿尔卑科巴士 · 经典徒步 · 返回名古屋</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📌</span> 已确认</div>
+    <div class="confirmed-grid">
+      <div class="confirmed-item"><span class="ci-label">酒店</span><span class="ci-value">ACCESS by LOISIR HOTEL Nagoya</span></div>
+      <div class="confirmed-item"><span class="ci-label">活动</span><span class="ci-value">上高地徒步（周六）</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⏰</span> 建议时间线</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">06:00</div><div class="tl-desc">起床，退房行李寄存或直送名古屋酒店</div></div>
+      <div class="tl-divider"><span>阿 尔 卑 科 巴 士</span></div>
+      <div class="tl-item transport milestone"><div class="tl-time">06:30</div><div class="tl-desc">高山バスターミナル → 上高地（約75min）</div><div class="tl-note">建议前一天在高山駅或濃飛バス予約センター购买巴士票</div></div>
+      <div class="tl-divider"><span>上 高 地 徒 步</span></div>
+      <div class="tl-item milestone"><div class="tl-time">08:00-14:00</div><div class="tl-desc">上高地经典徒步路线</div><div class="tl-note">河童橋 → 明神池（往西，往返约3h）或 河童橋 → 徳澤 → 涸沢（往东，往返约5-6h）</div></div>
+      <div class="tl-item transport"><div class="tl-time">14:00</div><div class="tl-desc">上高地バスターミナル → 高山（約75min）</div></div>
+      <div class="tl-item"><div class="tl-time">15:30</div><div class="tl-desc">抵达高山，取行李</div></div>
+      <div class="tl-divider"><span>返 回 名 古 屋</span></div>
+      <div class="tl-item transport milestone"><div class="tl-time">16:30</div><div class="tl-desc">JR特急「ひだ」号 → 名古屋駅（約2h20min，指定席 ¥6,140/人）</div></div>
+      <div class="tl-item transport"><div class="tl-time">18:50</div><div class="tl-desc">抵达名古屋駅</div></div>
+      <div class="tl-item"><div class="tl-time">19:00</div><div class="tl-desc">步行至ACCESS by LOISIR HOTEL（約800m/10min），check-in</div></div>
+      <div class="tl-divider"><span>晚 饭</span></div>
+      <div class="tl-item milestone"><div class="tl-time">19:30-21:00</div><div class="tl-desc">名古屋晚餐（徒步后补餐）</div></div>
+    </div>
+  </div>
+
+  <!-- Day 3 Lunch in Kamikochi -->
+  <div class="card">
+    <div class="card-title"><span class="icon">🍱</span> Day 3 午餐（上高地内）</div>
+    <div class="tip-box tip-warn" style="margin-top:0;margin-bottom:12px;">
+      <span class="tip-icon">⚠️</span>
+      <span>上高地餐厅选择有限且价格偏高，建议自带零食补充能量。</span>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r-other">1</div>
+      <div class="rest-info">
+        <div class="rest-name">上高地帝国ホテル内餐厅</div>
+        <div class="rest-meta"><span class="rest-tag tag-price">¥1,500-2,000</span></div>
+        <div class="rest-desc">河童橋旁，飞驒牛咖喱饭等</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r-other">2</div>
+      <div class="rest-info">
+        <div class="rest-name">德泽园食堂</div>
+        <div class="rest-meta"></div>
+        <div class="rest-desc">德泽地区，高山荞麦面等</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r-other">3</div>
+      <div class="rest-info">
+        <div class="rest-name">自带便当</div>
+        <div class="rest-meta"></div>
+        <div class="rest-desc">可在高山駅前便利店或面包店购买</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 3 Dinner -->
+  <div class="card">
+    <div class="card-title"><span class="icon">🍽️</span> Day 3 晚饭推荐（名古屋駅·徒步后大餐）</div>
+
+    <div class="rest-card">
+      <div class="rest-rank r1">1</div>
+      <div class="rest-info">
+        <div class="rest-name">矢場Ton（名古屋駅名鉄店）</div>
+        <div class="rest-meta"><span class="rest-tag tag-price">¥2,000-3,000</span><span style="color:var(--text-lighter)">味噌猪排饭</span></div>
+        <div class="rest-desc">名古屋三大名物之一、超大份、不用预约、翻台快、17:00-23:00</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r2">2</div>
+      <div class="rest-info">
+        <div class="rest-name">かぶらや総本家 ⭐2026受賞</div>
+        <div class="rest-meta"><span class="rest-tag tag-score">3.46</span><span class="rest-tag tag-price">¥3,000-4,000</span><span style="color:var(--text-lighter)">郷土料理/海鲜</span></div>
+        <div class="rest-desc">名古屋駅214m、海鲜丼名物、当地人气、不需预约</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r3">3</div>
+      <div class="rest-info">
+        <div class="rest-name">松坂牛 囲炉裏 八炎</div>
+        <div class="rest-meta"><span class="rest-tag tag-score">3.45</span><span class="rest-tag tag-book">建议预约</span><span class="rest-tag tag-price">¥8,000-10,000</span><span style="color:var(--text-lighter)">炭火烤松坂牛</span></div>
+        <div class="rest-desc">名古屋駅近、松坂牛A5围炉里烧烤</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r-other">4</div>
+      <div class="rest-info">
+        <div class="rest-name">飛騨牛一頭家 馬喰一代</div>
+        <div class="rest-meta"><span class="rest-tag tag-price">¥5,000-8,000</span><span style="color:var(--text-lighter)">飞驒牛怀石</span></div>
+        <div class="rest-desc">石板现煎飞驒牛、名駅錦3丁目、不需预约</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r-other">5</div>
+      <div class="rest-info">
+        <div class="rest-name">名駅 鉄板焼 牛吟</div>
+        <div class="rest-meta"><span class="rest-tag tag-score">3.37</span><span class="rest-tag tag-book">建议预约</span><span class="rest-tag tag-price">¥8,000-10,000</span><span style="color:var(--text-lighter)">铁板烧/牛排</span></div>
+        <div class="rest-desc">高级铁板烧、适合庆祝/犒劳</div>
+      </div>
+    </div>
+
+    <div class="tip-box tip-green">
+      <span class="tip-icon">✅</span>
+      <span>徒步后可能很累，推荐<strong>矢場Ton</strong>（不用预约、翻台快、名古屋代表性美食）或<strong>かぶらや総本家</strong>。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DAY 4 ===================== -->
+<section class="day-section" id="day4">
+  <div class="day-header">
+    <div class="day-badge d4">4</div>
+    <div class="day-title-group">
+      <h2>名古屋 → 上海</h2>
+      <div class="day-sub">6/28（日）神社巡礼 · 购物 · 返程</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📌</span> 已确认</div>
+    <div class="confirmed-grid">
+      <div class="confirmed-item"><span class="ci-label">航班</span><span class="ci-value">17:00 名古屋 → 上海浦东</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⏰</span> 建议时间线（名城線神社巡礼）</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">08:00</div><div class="tl-desc">起床，酒店早餐或外食</div></div>
+      <div class="tl-divider"><span>神 社 巡 礼</span></div>
+      <div class="tl-item milestone"><div class="tl-time">09:00-09:40</div><div class="tl-desc">熱田神宮（日本三大神宫之一、草薙剑供奉地）</div><div class="tl-note">参拜约30min · 五十鈴川手水舍拍照 · 神宮内文具店买御朱印</div></div>
+      <div class="tl-item transport"><div class="tl-time">09:40-10:00</div><div class="tl-desc">地下鉄名城線 熱田神宮伝馬町駅 → 矢場町駅（约10min）</div></div>
+      <div class="tl-item milestone"><div class="tl-time">10:00-10:30</div><div class="tl-desc">若宮八幡社（名古屋総鎮守）</div><div class="tl-note">矢場町站4番出口步行5min · 免费入场 · 参拜约20min</div></div>
+      <div class="tl-item"><div class="tl-time">10:30-10:45</div><div class="tl-desc">步行至大须商店街（约10min）</div></div>
+      <div class="tl-item milestone"><div class="tl-time">10:45-11:05</div><div class="tl-desc">三輪神社（大須観音旁）</div><div class="tl-note">兔子御朱印/兔子御守是特色 · 恋爱御守有名</div></div>
+      <div class="tl-item"><div class="tl-time">11:05-11:20</div><div class="tl-desc">大須商店街快速逛（大須観音外观）</div><div class="tl-note">名古屋最大商店街之一，时间不够可略过</div></div>
+      <div class="tl-item transport"><div class="tl-time">11:20-12:00</div><div class="tl-desc">地下鉄名城線 → 名古屋駅</div></div>
+      <div class="tl-divider"><span>购 物</span></div>
+      <div class="tl-item"><div class="tl-time">12:00-13:00</div><div class="tl-desc">名古屋駅百货购物 / 伴手礼采购</div><div class="tl-note">名鉄百貨、高島屋、三越、KITTE名古屋</div></div>
+      <div class="tl-divider"><span>午 饭</span></div>
+      <div class="tl-item milestone"><div class="tl-time">13:00-14:00</div><div class="tl-desc">午饭（名古屋駅周边）</div></div>
+      <div class="tl-divider"><span>机 场</span></div>
+      <div class="tl-item transport milestone"><div class="tl-time">14:30</div><div class="tl-desc">名鉄空港特急 μ-SKY → 中部机场（28min）</div></div>
+      <div class="tl-item"><div class="tl-time">15:00</div><div class="tl-desc">抵达机场，办理值机</div></div>
+      <div class="tl-item"><div class="tl-time">15:00-16:30</div><div class="tl-desc">机场免税店最后采购</div></div>
+      <div class="tl-item milestone"><div class="tl-time">17:00</div><div class="tl-desc">航班起飞 ✈️</div></div>
+    </div>
+  </div>
+
+  <!-- Day 4 Lunch -->
+  <div class="card">
+    <div class="card-title"><span class="icon">🍽️</span> Day 4 午饭推荐（登机前最后一餐）</div>
+
+    <div class="rest-card">
+      <div class="rest-rank r1">1</div>
+      <div class="rest-info">
+        <div class="rest-name">備長碳烤鰻魚飯 Bincho</div>
+        <div class="rest-meta"><span class="rest-tag tag-score">3.5+</span><span class="rest-tag tag-book">建议预约</span><span class="rest-tag tag-price">¥3,000-5,000</span><span style="color:var(--text-lighter)">鰻魚飯三种吃法</span></div>
+        <div class="rest-desc">名古屋名物、蓬莱轩系 · 建议提前1天预约，否则等位30-60min</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r2">2</div>
+      <div class="rest-info">
+        <div class="rest-name">熱田味噌拉麺 ぶりゆ ⭐拉面百名店2025</div>
+        <div class="rest-meta"><span class="rest-tag tag-score">3.66</span><span class="rest-tag tag-price">¥1,000-2,000</span><span style="color:var(--text-lighter)">味噌拉面</span></div>
+        <div class="rest-desc">神宮前駅133m · 熱田神宮附近，适合逛完神宮顺便吃</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r3">3</div>
+      <div class="rest-info">
+        <div class="rest-name">味噌カツ ほうる草</div>
+        <div class="rest-meta"><span class="rest-tag tag-score">3.5+</span><span class="rest-tag tag-price">¥1,500</span><span style="color:var(--text-lighter)">味噌猪排</span></div>
+        <div class="rest-desc">名古屋名物味噌カツ老舗</div>
+      </div>
+    </div>
+    <div class="rest-card">
+      <div class="rest-rank r-other">4</div>
+      <div class="rest-info">
+        <div class="rest-name">おらが蕎麦</div>
+        <div class="rest-meta"><span class="rest-tag tag-price">¥1,200</span><span style="color:var(--text-lighter)">蕎麦面</span></div>
+        <div class="rest-desc">名鉄百貨B1F、方便快速</div>
+      </div>
+    </div>
+
+    <div class="tip-box tip-info">
+      <span class="tip-icon">💡</span>
+      <span>如果时间紧，也可以在<strong>大須商店街</strong>觅食（神社附近，有很多小吃和餐厅选择）。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SHOPPING ===================== -->
+<section class="day-section" id="shop">
+  <div class="day-header">
+    <div class="day-badge" style="background:linear-gradient(135deg,#e67e22,#d35400);">🛍️</div>
+    <div class="day-title-group">
+      <h2>购物推荐</h2>
+      <div class="day-sub">伴手礼 · 纪念品 · 户外用品</div>
+    </div>
+  </div>
+
+  <!-- Nagoya Souvenirs -->
+  <div class="card">
+    <div class="card-title"><span class="icon">🎁</span> 名古屋纪念品 & 伴手礼</div>
+
+    <div class="shop-grid">
+      <div class="shop-item"><span class="shop-emoji">🦐</span><div class="shop-info"><div class="shop-name">蝦仙貝之里</div><div class="shop-detail">CP值最高 · 多口味 · 中部机场4F/名駅百貨</div></div><span class="shop-price">¥650-750/包</span></div>
+      <div class="shop-item"><span class="shop-emoji">🦐</span><div class="shop-info"><div class="shop-name">坂角總本舖 虾饼</div><div class="shop-detail">黄金铁盒 · 整虾精华 · 送礼有面 · 保存2个月</div></div><span class="shop-price">高档</span></div>
+      <div class="shop-item"><span class="shop-emoji">🦐</span><div class="shop-info"><div class="shop-name">桂新堂 虾饼</div><div class="shop-detail">150年老舖 · 艺术造型 · 颜值担当</div></div><span class="shop-price">中高档</span></div>
+      <div class="shop-item"><span class="shop-emoji">🐸</span><div class="shop-info"><div class="shop-name">青柳總本家 青蛙饅頭</div><div class="shop-detail">"平安回家"寓意 · 季节限定款 · 大須本店/名鉄百貨/KITTE</div></div></div>
+      <div class="shop-item"><span class="shop-emoji">🍞</span><div class="shop-info"><div class="shop-name">两口屋是清 銅鑼燒</div><div class="shop-detail">舒芙蕾口感 · 小豆/抹茶/苹果三味</div></div></div>
+      <div class="shop-item"><span class="shop-emoji">🍵</span><div class="shop-info"><div class="shop-name">Sugar Butter Tree 西尾抹茶</div><div class="shop-detail"><strong>名古屋限定</strong> · 西尾抹茶白巧克力 · 高島屋</div></div></div>
+      <div class="shop-item"><span class="shop-emoji">🥔</span><div class="shop-info"><div class="shop-name">Jagariko 手羽先味</div><div class="shop-detail"><strong>名古屋/中部限定</strong> · 便利店/机场可买</div></div></div>
+      <div class="shop-item"><span class="shop-emoji">🍡</span><div class="shop-info"><div class="shop-name">伊勢赤福餅</div><div class="shop-detail">江户经典 · 高島屋B1赤福茶屋 · ⚠️保存期仅2天！回程当天买</div></div></div>
+      <div class="shop-item"><span class="shop-emoji">🥮</span><div class="shop-info"><div class="shop-name">大須外郎糕</div><div class="shop-detail">冰棒造型 · 常温30天保存 · 方便携带</div></div></div>
+    </div>
+
+    <div class="tip-box tip-green" style="margin-top:14px;">
+      <span class="tip-icon">📍</span>
+      <span><strong>集中采购点</strong>：名古屋駅（名鉄百貨/高島屋/三越/KITTE）一次买齐，或中部机场4F Sky Town 登机前补货。</span>
+    </div>
+  </div>
+
+  <!-- Hida Souvenirs -->
+  <div class="card">
+    <div class="card-title"><span class="icon">🏔️</span> 飞驒高山纪念品</div>
+
+    <div class="shop-grid">
+      <div class="shop-item"><span class="shop-emoji">🐵</span><div class="shop-info"><div class="shop-name">さるぼぼ（猴宝宝）</div><div class="shop-detail">高山代表！安产/无病消灾寓意 · 三町通各店/飞驒物产馆</div></div></div>
+      <div class="shop-item"><span class="shop-emoji">🐵</span><div class="shop-info"><div class="shop-name">猴宝宝 DIY 体验</div><div class="shop-detail">亲手制作独一无二 · 飞驒物产馆</div></div></div>
+      <div class="shop-item"><span class="shop-emoji">🍖</span><div class="shop-info"><div class="shop-name">飞驒牛肉包（冷冻）</div><div class="shop-detail">¥500/个 · 可带回家 · 牛まん 喜八郎</div></div><span class="shop-price">¥500/个</span></div>
+      <div class="shop-item"><span class="shop-emoji">🍶</span><div class="shop-info"><div class="shop-name">飞驒地酒</div><div class="shop-detail">三町通酒藏 · 试喝+购买</div></div></div>
+    </div>
+
+    <div class="tip-box tip-green" style="margin-top:14px;">
+      <span class="tip-icon">📍</span>
+      <span><strong>飞驒物产馆</strong>（高山绿色饭店内）：一站式购物，7,000+种商品，7:00-22:00全年无休。最省时间！</span>
+    </div>
+  </div>
+
+  <!-- Outdoor -->
+  <div class="card">
+    <div class="card-title"><span class="icon">🧗</span> 户外用品采购</div>
+
+    <div class="shop-section-title">名古屋（Day 1 或 Day 4）</div>
+    <div class="outdoor-card">
+      <div class="outdoor-logo">🏔️</div>
+      <div class="outdoor-info">
+        <div class="outdoor-name">モンベル 名古屋栄店</div>
+        <div class="outdoor-detail">大型店、品类全 · 榮エリア · 10:00-20:00</div>
+      </div>
+    </div>
+    <div class="outdoor-card">
+      <div class="outdoor-logo">🏔️</div>
+      <div class="outdoor-info">
+        <div class="outdoor-name">モンベル 名古屋パルコ店</div>
+        <div class="outdoor-detail">车站直达、最方便 · 名古屋駅PARCO · 10:00-21:00</div>
+      </div>
+    </div>
+    <div class="outdoor-card">
+      <div class="outdoor-logo">🏃</div>
+      <div class="outdoor-info">
+        <div class="outdoor-name">ゴールドウィン 名古屋</div>
+        <div class="outdoor-detail">高端户外运动品牌 · 榮/名駅周边 · 时间查官网</div>
+      </div>
+    </div>
+
+    <div class="shop-section-title">高山（Day 2）</div>
+    <div class="outdoor-card">
+      <div class="outdoor-logo">🧗</div>
+      <div class="outdoor-info">
+        <div class="outdoor-name">KONG</div>
+        <div class="outdoor-detail">飞驒高山唯一户外店、登山专业 · 馬場町2-86 · 10:00-18:00 · ⚠️ <strong>周二休息</strong></div>
+      </div>
+    </div>
+    <div class="outdoor-card">
+      <div class="outdoor-logo">🏔️</div>
+      <div class="outdoor-info">
+        <div class="outdoor-name">五千尺ホテル上高地 モンベルコーナー</div>
+        <div class="outdoor-detail">上高地内选购、徒步装备补充 · 时间依季节</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TIPS ===================== -->
+<section class="day-section" id="tips">
+  <div class="day-header">
+    <div class="day-badge" style="background:linear-gradient(135deg,#34495e,#2c3e50);">💡</div>
+    <div class="day-title-group">
+      <h2>实用 Tips</h2>
+      <div class="day-sub">出发前必看</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <ul class="tips-list">
+      <li><strong>交通卡</strong>：名古屋推荐「manaca」（ICOCA兼容），JR/名鉄/地下鉄/巴士通用</li>
+      <li><strong>高山→上高地巴士</strong>：建议前一天在高山駅购买巴士套票（高山-上高地往返+景区内巴士）</li>
+      <li><strong>JR特急「ひだ」号</strong>：自由席¥5,610 / 指定席¥6,140 / 绿车厢¥8,410。建议提前在JR东海官网/駅指定席券売機购买指定席，旺季自由席可能满席</li>
+      <li><strong>上高地天气</strong>：6月高山地区气温约15-25°C，可能下雨，<strong>必带雨衣（非雨伞）</strong></li>
+      <li><strong>餐厅预约</strong>：日本餐厅预约建议用电话或 tabelog 网上预约，高山部分店只能排队</li>
+      <li><strong>免税</strong>：单店消费¥5,000以上可免税，记得带护照</li>
+      <li><strong>行李</strong>：高山→上高地当天建议轻装，大件行李可寄存在高山駅或酒店</li>
+    </ul>
+  </div>
+
+  <!-- Route overview -->
+  <div class="card">
+    <div class="card-title"><span class="icon">🗺️</span> 四天路线总览</div>
+    <div class="route-box">Day1: <span class="r-loc">中部机场</span> → <span class="r-trans">[μ-SKY 28min]</span> → <span class="r-loc">名古屋駅</span> → <span class="r-trans">[地下鉄]</span> → <span class="r-loc">名古屋城/德川園</span> → <span class="r-loc">棒球赛</span>
+
+Day2: <span class="r-loc">名古屋駅</span> → <span class="r-trans">[JRひだ ~2h20min]</span> → <span class="r-loc">高山駅</span> → <span class="r-loc">古街/陣屋/温泉</span>
+
+Day3: <span class="r-loc">高山</span> → <span class="r-trans">[巴士 75min]</span> → <span class="r-loc">上高地(徒步)</span> → <span class="r-trans">[JRひだ ~2h20min]</span> → <span class="r-loc">名古屋駅</span>
+
+Day4: <span class="r-loc">名古屋</span> → <span class="r-trans">[名城線]</span> → <span class="r-loc">熱田神宮</span> → <span class="r-loc">若宮八幡社</span> → <span class="r-loc">三輪神社/大須</span> → <span class="r-loc">名駅(购物)</span> → <span class="r-trans">[μ-SKY]</span> → <span class="r-loc">中部机场</span> ✈️</div>
+  </div>
+</section>
+
+<div class="footer">
+  方案基于 tabelog 公开评分、旅游攻略网站及店铺官网信息整理<br>
+  实际营业时间和价格可能有变动，建议出发前在 tabelog/官网二次确认<br>
+  制作于 2026.05.26
+</div>
+
+</div><!-- /container -->
+
+<script>
+function switchPlan(plan, btn) {
+  document.querySelectorAll('.plan-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.plan-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(plan === 'a' ? 'planA' : 'planB').classList.add('active');
+}
+
+function navTo(id, el) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  document.querySelectorAll('.day-nav a').forEach(a => a.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Active nav on scroll
+const sections = ['day1','day2','day3','day4','shop','tips'];
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top < 120) current = id;
+  });
+  if (current) {
+    document.querySelectorAll('.day-nav a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+});
+</script>
+</body>
+</html>
